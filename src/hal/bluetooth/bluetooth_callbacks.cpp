@@ -1,3 +1,5 @@
+#if INCLUDE_BT
+
 #include "hal/bluetooth/bluetooth_callbacks.h"
 
 #include <Arduino.h>
@@ -38,12 +40,12 @@ void OurCharacteristicCallbacks::onWrite(BLECharacteristic *pCharacteristic, esp
         {
             int res_i = packetToInt((char*)param->write.value, (size_t)param->write.len);
 
-            if (APP_FuncGenChangeRequest(assocChar, res_i)) {
+            if (FuncGenChangeRequest(assocChar, res_i)) {
                 pCharacteristic->setValue(param->write.value, param->write.len);
             }
             else {
                 const std::string value = intToPacket(
-                    APP_FuncGenGetRequest<int>(assocChar)
+                    FuncGenGetRequest<int>(assocChar)
                 );
                 pCharacteristic->setValue(
                     reinterpret_cast<const uint8_t *>(value.data()),
@@ -59,12 +61,12 @@ void OurCharacteristicCallbacks::onWrite(BLECharacteristic *pCharacteristic, esp
         {
             double res_d = packetToDouble((char*)param->write.value, (size_t)param->write.len);
             
-            if (APP_FuncGenChangeRequest(assocChar, res_d)) {
+            if (FuncGenChangeRequest(assocChar, res_d)) {
                 pCharacteristic->setValue(param->write.value, param->write.len);
             }
             else {
                 const std::string value = doubleToPacket(
-                    APP_FuncGenGetRequest<double>(assocChar)
+                    FuncGenGetRequest<double>(assocChar)
                 );
                 pCharacteristic->setValue(
                     reinterpret_cast<const uint8_t *>(value.data()),
@@ -80,7 +82,7 @@ void OurCharacteristicCallbacks::onWrite(BLECharacteristic *pCharacteristic, esp
 
             debug_print("Info value in hex: %x\n", info);
 
-            APP_FuncGenChangeRequest<uint16_t>(assocChar, info);
+            FuncGenChangeRequest<uint16_t>(assocChar, info);
 
             
 
@@ -93,9 +95,11 @@ void OurCharacteristicCallbacks::onWrite(BLECharacteristic *pCharacteristic, esp
 
             debug_print("Info value in hex: %x\n", info);
 
-            APP_FuncGenChangeRequest<uint16_t>(assocChar, info);
+            FuncGenChangeRequest<uint16_t>(assocChar, info);
             break;
         }
     }
     
 }
+
+#endif

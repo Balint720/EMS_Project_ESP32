@@ -24,18 +24,18 @@ namespace HAL {
 
     void setupTimer() {
         timer1 = timerBegin(kTimer1Frequency);
-        HAL_SetTimerInterruptTime(HW_TIMERS::FUNCTION_FREQUENCY, 500000UL);
+        SetTimerInterruptTime(HW_TIMERS::FUNCTION_FREQUENCY, 500000UL);
     }
 
-    void HAL_SetTimerInterruptTime(HW_TIMERS timer_name, uint64_t microseconds, bool autoreload, uint64_t autoreload_cnt) {
+    void SetTimerInterruptTime(HW_TIMERS timer_name, uint64_t microseconds, bool autoreload, uint64_t autoreload_cnt) {
         timerAlarm(timerEnumToTimer(timer_name), microseconds, autoreload, autoreload_cnt);
     }
 
-    void HAL_AttachFunctionToTimer(std::function<void>(void)) {
+    void AttachFunctionToTimer(std::function<void>(void)) {
         
     }
 
-    void HAL_SetupTimers() {
+    void SetupTimers() {
         setupTimer();
     }
 }

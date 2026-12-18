@@ -24,7 +24,7 @@ namespace HAL {
     void setFreqAD9833(float freq);
     float getFreqAD9833();
     int getStateAD9833();
-    void setWaveFormAD9833(Waveform wf);
+    void setWaveFormAD9833(APP::Waveform wf);
 
-    void HAL_SetupFuncGenChip();
+    void SetupFuncGenChip();
 }

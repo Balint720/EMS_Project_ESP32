@@ -1,5 +1,7 @@
 #pragma once
 
+#if INCLUDE_BT
+
 /*
 *   Bluetooth configuration file (safe version)
 */
@@ -54,7 +56,7 @@ struct bluetooth_settings {
 /* Characteristics for service 1 */
 static const characteristic_settings s_s_1_characteristics[] = {
     {
-        "Waveform Type",
+        "APP::Waveform Type",
         char_uuid_map[WAVEFORM],
         WAVEFORM,
         CUSTOM,
@@ -87,7 +89,7 @@ static const characteristic_settings s_s_1_characteristics[] = {
 /* Characteristics for service 2 */
 static const characteristic_settings s_s_2_characteristics[] = {
     {
-        "Waveform Type",
+        "APP::Waveform Type",
         char_uuid_map[RECIPE_WAVEFORM],
         RECIPE_WAVEFORM,
         CUSTOM,
@@ -189,3 +191,5 @@ static inline const char* bl_settings_getUUID(const service_settings *ss) {
 static inline const char* bl_settings_getUUID(const characteristic_settings *cs) {
     return cs->uuid;
 }
+
+#endif

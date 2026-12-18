@@ -1,5 +1,5 @@
 #pragma once
 
 namespace HAL {
-    void HAL_LoopSerialRead();
+    void LoopSerialRead();
 }

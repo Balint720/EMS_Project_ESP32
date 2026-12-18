@@ -5,9 +5,9 @@
 class SPIClass;
 
 namespace HAL   {
-    int     HAL_SetupSPI();
-    int     HAL_SaveRecipeToFlash(const funcGenRecipe_st *recipe, int index = -1);
-    int     HAL_LoadRecipeFromFlash(int, funcGenRecipe_st* out);
+    int     SetupSPI();
+    int     SaveRecipeToFlash(const APP::funcGenRecipe_st *recipe, int index = -1);
+    int     LoadRecipeFromFlash(int, APP::funcGenRecipe_st* out);
 
     /*
     *   SPI for AD9833 and Resistor
@@ -21,6 +21,6 @@ namespace HAL   {
 
     int setupSPI_Flash();
 
-    int readRecipe(int recipeIndex, funcGenRecipe_st *outRecipe);
-    int writeRecipe(int recipeIndex, const funcGenRecipe_st *recipe);
+    int readRecipe(int recipeIndex, APP::funcGenRecipe_st *outRecipe);
+    int writeRecipe(int recipeIndex, const APP::funcGenRecipe_st *recipe);
 }

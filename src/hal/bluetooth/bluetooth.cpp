@@ -1,3 +1,5 @@
+#if INCLUDE_BT
+
 #include "hal/bluetooth/bluetooth.h"
 
 #include "hal/bluetooth/bluetooth_settings.h"
@@ -23,7 +25,7 @@ void clientDisconnectCallback();
 /*
 *   Bluetooth Setup for Hardware Layer
 */
-void HAL::HAL_SetupBluetooth() {
+void HAL::SetupBluetooth() {
     debug_print("Setting up Bluetooth Low Energy\n");
     
     BLEDevice::init(b_s.device_name);
@@ -140,25 +142,27 @@ void clientDisconnectCallback() {
 
 }
 
-int HAL::HAL_BT_GetValueInt(Service_UUID_Index sI, Char_UUID_Index cI) {
+int HAL::BT_GetValueInt(Service_UUID_Index sI, Char_UUID_Index cI) {
     return packetToInt(getCharacteristicValue(sI, cI));
 }
 
-float HAL::HAL_BT_GetValueFloat(Service_UUID_Index sI, Char_UUID_Index cI) {
+float HAL::BT_GetValueFloat(Service_UUID_Index sI, Char_UUID_Index cI) {
     return packetToDouble(getCharacteristicValue(sI, cI));
 }
 
-double HAL::HAL_BT_GetValueDouble(Service_UUID_Index sI, Char_UUID_Index cI) {
+double HAL::BT_GetValueDouble(Service_UUID_Index sI, Char_UUID_Index cI) {
     return packetToDouble(getCharacteristicValue(sI, cI));
 }
 
-void HAL::HAL_BT_SetValueInt(Service_UUID_Index sI, Char_UUID_Index cI, int value) {
+void HAL::BT_SetValueInt(Service_UUID_Index sI, Char_UUID_Index cI, int value) {
     setCharacteristicValue(sI, cI, intToPacket(value));
 }
 
-void HAL::HAL_BT_SetValueFloat(Service_UUID_Index sI, Char_UUID_Index cI, float value) {
+void HAL::BT_SetValueFloat(Service_UUID_Index sI, Char_UUID_Index cI, float value) {
     setCharacteristicValue(sI, cI, doubleToPacket(value));
 }
-void HAL::HAL_BT_SetValueDouble(Service_UUID_Index sI, Char_UUID_Index cI, double value) {
+void HAL::BT_SetValueDouble(Service_UUID_Index sI, Char_UUID_Index cI, double value) {
     setCharacteristicValue(sI, cI, doubleToPacket(value));
 }
+
+#endif

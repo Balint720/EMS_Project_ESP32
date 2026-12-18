@@ -13,13 +13,13 @@ void setup() {
   Serial.println("Hello world!");
   debug_print("Debug print mode on!\n");
 
-  HAL::HAL_Setup();
-  APP_Setup();
+  HAL::Setup();
+  APP::Setup();
   SYS_Setup();
 }
 
 void loop() {
-  HAL::HAL_Loop();
-  APP_Loop();
+  HAL::Loop();
+  APP::Loop();
   SYS_Loop();
 }

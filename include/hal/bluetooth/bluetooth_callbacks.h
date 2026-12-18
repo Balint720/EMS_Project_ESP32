@@ -1,5 +1,7 @@
 #pragma once
 
+#if INCLUDE_BT
+
 #include <BLEServer.h>
 #include <BLECharacteristic.h>
 #include <BLEDescriptor.h>
@@ -23,3 +25,5 @@ class OurCharacteristicCallbacks : public BLECharacteristicCallbacks {
 class OurDescriptorCallbacks : public BLEDescriptorCallbacks {
 
 };
+
+#endif

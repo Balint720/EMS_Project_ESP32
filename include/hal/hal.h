@@ -10,7 +10,7 @@
 *   Base Hardware Abstraction Layer functions
 */
 namespace HAL {
-    void    HAL_Setup();
-    void    HAL_Loop();
-    void    HAL_ReactToValueChange(Char_UUID_Index);
+    void    Setup();
+    void    Loop();
+    void    ReactToValueChange(Char_UUID_Index);
 }

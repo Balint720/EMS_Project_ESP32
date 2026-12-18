@@ -11,9 +11,9 @@
 #define PIN_SPI_CS_1       (uint8_t)5
 
 namespace HAL {
-    void HAL_SetupGPIO();
-    void HAL_SetPinDigital(uint8_t pin, uint8_t val);
-    void HAL_SetPinPWN(uint8_t pin, uint8_t val);
+    void SetupGPIO();
+    void SetPinDigital(uint8_t pin, uint8_t val);
+    void SetPinPWN(uint8_t pin, uint8_t val);
 }
 
 

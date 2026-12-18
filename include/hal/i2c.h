@@ -2,6 +2,8 @@
 
 class TwoWire;
 
-extern TwoWire *HAL_DigAnalogConvWire;
+namespace HAL {
+    extern TwoWire *DigAnalogConvWire;
 
-void HAL_SetupI2C();
+    void SetupI2C();
+}

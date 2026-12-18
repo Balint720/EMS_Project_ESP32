@@ -16,40 +16,43 @@
     typedef uint64_t WaveOutput;
 #endif
 
-enum SquareWaveState {
-    NEUTRAL,
-    A_PLUS,
-    NEUTRAL2,
-    A_MINUS
-};
+namespace APP {
+    enum SquareWaveState {
+        NEUTRAL,
+        A_PLUS,
+        NEUTRAL2,
+        A_MINUS
+    };
 
-class SquareWave {
-    private:
-        SquareWaveState state_;
-        WaveOutput max_val_;
-        WaveOutput output_;
-        bool negative_;
-        bool overriden_;
-        bool active_;
+    class SquareWave {
+        private:
+            SquareWaveState state_;
+            WaveOutput max_val_;
+            WaveOutput output_;
+            bool negative_;
+            bool overriden_;
+            bool active_;
 
-        void setState(SquareWaveState);
-        void setOutputFromState();
+            void setState(SquareWaveState);
+            void setOutputFromState();
 
-    public:
-        SquareWave();
+        public:
+            SquareWave();
 
-        SquareWaveState gotoNextState();
-        void gotoGivenState(SquareWaveState);
-        void overrideOutput(WaveOutput output, bool negative = false);
-        void turnOff();
-        void turnOn();
-        void setOn(bool);
-        void reset();
+            SquareWaveState gotoNextState();
+            void gotoGivenState(SquareWaveState);
+            void overrideOutput(WaveOutput output, bool negative = false);
+            void turnOff();
+            void turnOn();
+            void setOn(bool);
+            void reset();
 
-        void set_max_val(WaveOutput val);
+            void set_max_val(WaveOutput val);
 
-        SquareWaveState getState();
-        WaveOutput getOutput();
-};
+            SquareWaveState getState();
+            WaveOutput getOutput();
+    };
 
-extern SquareWave APP_CurrWave;
+    extern SquareWave CurrWave;
+}
+

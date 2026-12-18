@@ -4,18 +4,20 @@
 #include "app/function_gen_recipe.h"
 #include "app/funcgen_state_update.h"
 
-void APP_SetupGlobals() {
-    APP_SetupGlobalFuncGenVars();
-    APP_SetupGlobalRecipe();
-}
+namespace APP{
+    void SetupGlobals() {
+        SetupGlobalFuncGenVars();
+        SetupGlobalRecipe();
+    }
 
-void APP_Setup() {
-    APP_SetupGlobals();
-    APP_SetupFuncGen();
-    APP_SetupSquareWaveTimer();
-}
+    void Setup() {
+        SetupGlobals();
+        SetupFuncGen();
+        SetupSquareWaveTimer();
+    }
 
-void APP_Loop() {
-    APP_LoopFuncGen();
-    APP_LoopFuncGenRecipe();
+    void Loop() {
+        LoopFuncGen();
+        LoopFuncGenRecipe();
+    }
 }

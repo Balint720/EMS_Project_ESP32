@@ -3,8 +3,8 @@
 #include <stdint.h>
 
 namespace HAL {
-    void HAL_SetupADC();
-    void HAL_LoopADC();
+    void SetupADC();
+    void LoopADC();
 
     uint32_t getFgenADCInput();
     uint32_t getFgenADCInput2();
