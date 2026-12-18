@@ -6,6 +6,7 @@
 #include <Arduino.h>
 
 #include "app/http_reqs.h"
+#include "secrets.h"
 
 static WiFiServer *server;
 
