@@ -51,7 +51,7 @@ namespace HAL {
         SetupI2C();
         debug_print("I2C setup completed!\n");
         debug_print("Setting up DAC...\n");
-        SetupDAC();
+        setupDAC();
         debug_print("DAC setup completed!\n");
     }
 

@@ -48,7 +48,7 @@ namespace APP {
         }
 
         CurrWave.gotoNextState();
-        HAL::SetDirectDAC(CurrWave.getOutput());
+        HAL::getDac().setDirect(CurrWave.getOutput());
         scheduleNextState(false);
     }
 
@@ -124,7 +124,7 @@ namespace APP {
         }
         CurrWave.turnOff();
         CurrWave.gotoGivenState(NEUTRAL);
-        HAL::SetDirectDAC(CurrWave.getOutput());
+        HAL::getDac().setDirect(CurrWave.getOutput());
     }
 }
 

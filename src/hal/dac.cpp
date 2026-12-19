@@ -4,24 +4,31 @@
 #include "hal/i2c.h"
 
 namespace HAL {
-    static MCP4725 *dac_chip;
+    
+    DAC::DAC(uint8_t device_address, TwoWire *i2c_wire) 
+        : dac_chip_(device_address, i2c_wire) {}
 
-    void initMCP4725() {
-        dac_chip = new MCP4725{0x60, DigAnalogConvWire};
-
-        dac_chip->begin();
+    int DAC::initialize() {
+        bool res = dac_chip_.begin();
+        return (res) ? 0 : 1;
     }
 
-    void setPercent(float percentage) {
-        dac_chip->setPercentage(percentage);
+    int DAC::setPercent(float percentage)
+    {
+        return dac_chip_.setPercentage(percentage);
     }
 
-
-    void SetDirectDAC(WaveOutput value) {
-        dac_chip->setValue(static_cast<uint16_t>(value));
+    int DAC::setDirect(WaveOutput value)
+    {
+        return dac_chip_.setValue(static_cast<uint16_t>(value));
     }
 
-    void SetupDAC() {
-        initMCP4725();
+    DAC& getDac() {
+        static DAC dac{0x60, DigAnalogConvWire};
+        return dac;
+    }
+
+    void setupDAC() {
+        getDac().initialize();
     }
 }
