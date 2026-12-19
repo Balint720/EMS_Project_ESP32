@@ -1,10 +1,12 @@
 #include "sys/sys.h"
 #include <hal/dac.h>
 
-void SYS_Setup() {
+namespace SYS {
+    void Setup() {
     
-}
+    }
 
-void SYS_Loop() {
+    void Loop() {
 
+    }
 }

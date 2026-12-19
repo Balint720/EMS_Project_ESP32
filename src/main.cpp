@@ -15,11 +15,11 @@ void setup() {
 
   HAL::Setup();
   APP::Setup();
-  SYS_Setup();
+  SYS::Setup();
 }
 
 void loop() {
   HAL::Loop();
   APP::Loop();
-  SYS_Loop();
+  SYS::Loop();
 }

@@ -67,7 +67,7 @@ namespace HAL {
         switch (cI) {
             case FREQUENCY:
                 //APP::SetFreqAD9833(APP::getFreq());
-                SetTimerInterruptTime(HW_TIMERS::FUNCTION_FREQUENCY, frequencyToMicroseconds(APP::getFreq()));
+                SetTimerInterruptTime(HW_TIMERS::FUNCTION_FREQUENCY, SYS::frequencyToMicroseconds(APP::getFreq()));
                 APP::UpdateSquareWaveFrequency(APP::getFreq());
                 break;
             case FG_STATE:

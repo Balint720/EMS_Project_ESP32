@@ -8,5 +8,7 @@
     #define debug_print(x, ...) ;
 #endif
 
-void SYS_Setup();
-void SYS_Loop();
+namespace SYS {
+    void Setup();
+    void Loop();
+}
